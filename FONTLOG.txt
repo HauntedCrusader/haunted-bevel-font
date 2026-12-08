@@ -1,0 +1,78 @@
+FONTLOG for Haunted Tempera
+===========================
+
+This file provides detailed information on the Haunted Tempera font
+software. This information should be distributed along with the Haunted
+Tempera fonts and any derivative works.
+
+
+Basic Font Information
+----------------------
+
+Haunted Tempera is a sci-fi typeface with chamfered corners, made for the
+interfaces of Haunted Forge and its design system (HDS). It comes in two
+families, each in four weights (Regular 400, Medium 500, SemiBold 600,
+Bold 700):
+
+- Haunted Tempera: proportional, for interfaces, headings and text.
+- Haunted Tempera Mono: every glyph has the same width, for code, tables
+  and numbers that need to line up.
+
+Haunted Tempera is a Modified Version of Rajdhani, designed by Satya
+Rajpurohit and Jyotish Sonowal at Indian Type Foundry (2014) and released
+under the SIL Open Font License 1.1. Rajdhani does not declare a Reserved
+Font Name; the modified fonts still have a name of their own.
+
+Character set (both families, 494 characters plus spaces): Basic Latin, Latin-1
+Supplement, Latin Extended-A, the complete monotonic Greek alphabet,
+general punctuation, superiors and inferiors, fractions, arrows, math
+symbols and currency signs. It covers the languages of Western and Central
+Europe written in the Latin alphabet, and modern Greek.
+
+The fonts are built by scripts/build.py from the Rajdhani files in
+sources/Rajdhani/. Nothing is edited by hand, so every change below is
+reproducible.
+
+
+ChangeLog
+---------
+
+2026-12-08 (Haunted Forge) Haunted Tempera Version 1.000
+- Derived from Rajdhani Version 1.201 (Regular, Medium, SemiBold, Bold).
+- Chamfered outlines: every rounded corner became a straight cut at
+  exactly 45°, about half the size of the original curve. A curve that
+  joins a straight side to a slanted one became a single 45° cut; where a
+  45° cut does not fit, the corner is sharp. Long gentle curves became
+  straight segments.
+- Added characters Rajdhani did not have, built from the font's own parts:
+  ª º ¹ ² ³ ¼ ½ ¾ µ ¬ ¤, superior and inferior figures (⁰–⁹, ₀–₉),
+  Ĉ ĉ Ĥ ĸ ŉ ſ Ț ț ȷ, the digraphs Ǆ ǅ ǆ Ǉ ǈ ǉ Ǌ ǋ ǌ, ‐ ‑ ‒ ― ′ ″ ‛ ‟ ‽,
+  ← ↑ → ↓, ∞ √ ∑ ∏, №, ₽ ₱ ₩ ₴ ₿ ₺, and Greek Ω and Δ.
+- Added the complete monotonic Greek alphabet: capitals, lowercase, final
+  sigma, tonos, dialytika and Greek punctuation.
+- Removed Devanagari (and the OpenType rules, which were all for
+  Devanagari).
+- New Mono family: wide glyphs narrowed while keeping the stem weight,
+  narrow glyphs centred, chamfered serifs on i, l, I, j and 1, and a zero
+  with a bar.
+- Math signs share one width. Soft hyphen left to the system.
+- New hinting with ttfautohint.
+- New names, metadata and version number. Rajdhani's trademark notice was
+  removed, as it does not apply to the modified fonts.
+
+
+Acknowledgements
+----------------
+
+If you make modifications be sure to add your name (N), email (E),
+web-address (W) and description (D). This list is in alphabetical order.
+
+N: Haunted Forge
+W: https://github.com/HauntedCrusader/haunted-tempera-font
+D: Haunted Tempera and Haunted Tempera Mono (chamfered design, Greek,
+   extended Latin, Mono family, build scripts)
+
+N: Indian Type Foundry (Satya Rajpurohit, Jyotish Sonowal)
+E: info@indiantypefoundry.com
+W: https://www.indiantypefoundry.com
+D: Rajdhani, the original design

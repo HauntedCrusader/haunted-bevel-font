@@ -1,0 +1,66 @@
+/* Haunted Tempera — https://github.com/HauntedCrusader/haunted-tempera-font
+   SIL Open Font License 1.1. Copy this file next to the .woff2 files. */
+
+@font-face {
+  font-family: "Haunted Tempera";
+  src: url("HauntedTempera-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Tempera";
+  src: url("HauntedTempera-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Tempera";
+  src: url("HauntedTempera-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Tempera";
+  src: url("HauntedTempera-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Tempera Mono";
+  src: url("HauntedTemperaMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Tempera Mono";
+  src: url("HauntedTemperaMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Tempera Mono";
+  src: url("HauntedTemperaMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Tempera Mono";
+  src: url("HauntedTemperaMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

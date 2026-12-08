@@ -1,0 +1,6 @@
+# Build the fonts: python scripts/build.py
+fonttools[woff]>=4.67,<5
+skia-pathops>=0.8
+ttfautohint-py>=0.5
+# Only for scripts/specimens.py (README pictures); also run: playwright install chromium
+playwright>=1.40
