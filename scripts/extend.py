@@ -110,6 +110,26 @@ def polilinha(pts, w):
     return [horario(poly)]
 
 
+def cortes_v(cs, x):
+    ys = []
+    for c in cs:
+        for i in range(len(c)):
+            (x0, y0), (x1, y1) = c[i], c[(i + 1) % len(c)]
+            if (x0 - x) * (x1 - x) < 0:
+                ys.append(y0 + (y1 - y0) * (x - x0) / (x1 - x0))
+    return sorted(ys)
+
+
+def cortes_h(cs, y):
+    xs = []
+    for c in cs:
+        for i in range(len(c)):
+            (x0, y0), (x1, y1) = c[i], c[(i + 1) % len(c)]
+            if (y0 - y) * (y1 - y) < 0:
+                xs.append(x0 + (x1 - x0) * (y - y0) / (y1 - y0))
+    return sorted(xs)
+
+
 def horario(c): return c if area(c) < 0 else list(reversed(c))
 
 def para_path(cs):
@@ -325,16 +345,24 @@ def add_greek(f):
         return [list(c) for c in cs], w
 
     R = lambda x0, y0, x1, y1, c=None: barra(x0, y0, x1, y1, ch if c is None else c)
+    from cyrillic import engordar_xy, op, rc
+    Eg = C('E'); bEg = bbox(Eg); ysE = cortes_v(Eg, (bEg[0]+h+bEg[2])/2); t = ysE[1]-ysE[0]   # bar thickness of E
+
+    def corta(p, q, w, caixa):  # stroke p→q run on past both ends, then cut by the box
+        dx, dy = q[0]-p[0], q[1]-p[1]; l = math.hypot(dx, dy); e = w*2
+        p = (p[0]-dx/l*e, p[1]-dy/l*e); q = (q[0]+dx/l*e, q[1]+dy/l*e)
+        return op(polilinha([p, q], w), [rc(*caixa)], 'i')
 
     # ---------- capitals ----------
     for g, l in zip('ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ', 'ABEZHIKMNOPTYX'): apelido(g, l)
     E = bbox(C('E')); lw = E[2]-E[0]  # reference width
-    glifo('Γ', [R(0, 0, h, cap, ci), R(0, cap-h, lw*0.95, cap, ci)])
+    glifo('Γ', [R(0, 0, h, cap), R(0, cap-t, lw*0.95, cap)])
     mapa[0x394] = cmap[0x2206]; feitos['Δ'] = (contornos(gs, cmap[0x2206]), hmtx[cmap[0x2206]][0])
     O = C('O'); bo = bbox(O); m = (bo[1]+bo[3])/2
-    glifo('Θ', O + [R(bo[0]+h*1.9, m-h/2, bo[2]-h*1.9, m+h/2)])
+    ins = h + (bo[2]-bo[0]-2*h)*0.2   # the bar stays clear of the sides in every weight
+    glifo('Θ', O + [R(bo[0]+ins, m-t/2, bo[2]-ins, m+t/2)])
     V = C('V'); bv = bbox(V); glifo('Λ', girar(V, 180, (bv[0]+bv[2])/2, (bv[1]+bv[3])/2))
-    glifo('Ξ', [R(0, cap-h, lw*1.05, cap, ci), R(lw*0.15, cap/2-h/2, lw*0.9, cap/2+h/2), R(0, 0, lw*1.05, h, ci)])
+    glifo('Ξ', [R(0, cap-t, lw*1.05, cap), R(lw*0.15, cap/2-t/2, lw*0.9, cap/2+t/2), R(0, 0, lw*1.05, t)])
     mapa[0x3A0] = cmap[0x3A0]; feitos['Π'] = (contornos(gs, cmap[0x3A0]), hmtx[cmap[0x3A0]][0])
     mapa[0x3A3] = cmap[0x3A3]; feitos['Σ'] = (contornos(gs, cmap[0x3A3]), hmtx[cmap[0x3A3]][0])
     fw = cap*0.95
@@ -348,19 +376,28 @@ def add_greek(f):
     # ---------- lowercase ----------
     a = C('a'); ba = bbox(a)
     glifo('α', a + [R(ba[2]-h, 0, ba[2]+h*1.1, h, ch)])
+    from cyrillic import engordar_xy, op, rc
     B = C('B'); bB = bbox(B); B = [[(bB[0]+(x-bB[0])*0.88, y*asc/cap) for x, y in c] for c in B]
-    B = engordar(B, -h*0.06); glifo('β', B + [R(bB[0], desc, bB[0]+h*1.02, h*2, ch)])
+    tB = cortes_v(B, (bbox(B)[0]+bbox(B)[2])/2); tB = tB[1]-tB[0]   # bar after stretching
+    B = engordar_xy(B, h*0.06, -(tB - tB*cap/asc)/2)                   # stem and bars back to weight
+    from cyrillic import snap45
+    B = snap45(B, math.degrees(math.atan2(asc/cap, 0.88)))           # corner cuts back to 45°
+    bx = bbox(B)[0]
+    glifo('β', B + [R(bx, desc, bx+h, h*2, ch)])
     v = C('v'); bv = bbox(v); cx = (bv[0]+bv[2])/2
     glifo('γ', v + [R(cx-h/2, desc, cx+h/2, h, ch)])
     o = C('o'); bo = bbox(o); ow = bo[2]-bo[0]
-    glifo('δ', o + [R(bo[0], xh-h*2, bo[0]+h, asc, ci), R(bo[0], asc-h, bo[2]-h*0.2, asc, ci)])
+    glifo('δ', o + [rc(bo[0], xh-h*2, bo[0]+h, asc, tl=ci), rc(bo[0], asc-t, bo[2]-h*0.2, asc, tl=ci, tr=ch, br=ch)])
     c_ = C('c'); bc = bbox(c_)
     glifo('ε', c_ + [R(bc[0], xh/2-h/2, bc[0]+(bc[2]-bc[0])*0.78, xh/2+h/2)])
     zw = ow*0.95
     def zeta(extra=()):
-        cs = [R(h*0.1, asc-h, zw, asc, ci)]
-        cs += polilinha([(zw-h*0.55, asc-h/2), (h*0.55, h*1.2), (h*0.55, h/2)], h)
-        cs += [R(0, 0, zw, h, ci), R(zw-h, desc, zw, h, ch)]
+        cs = [R(h*0.1, asc-t, zw, asc)]
+        topo = (zw-h*0.55, asc-t/2); dob = (h*0.55, h*1.2)
+        dx, dy = topo[0]-dob[0], topo[1]-dob[1]; l = math.hypot(dx, dy)
+        topo = (topo[0]+dx/l*h*2, topo[1]+dy/l*h*2)   # runs on into the top bar, cut there
+        cs += op(polilinha([topo, dob, (h*0.55, -h)], h), [rc(0, 0, zw, asc-t/2)], 'i')
+        cs += [R(0, 0, zw, t), R(zw-h, desc, zw, t)]
         return cs + list(extra)
     glifo('ζ', zeta())
     n = C('n'); bn = bbox(n)
@@ -370,26 +407,38 @@ def add_greek(f):
     i_ = contornos(gs, cmap[0x131]); bi = bbox(i_)
     glifo('ι', i_ + [R(bi[0], 0, bi[2]+h*1.3, h, ch)])
     mapa[0x3BA] = cmap[0x138]; feitos['κ'] = (contornos(gs, cmap[0x138]), hmtx[cmap[0x138]][0])
-    lw2 = ow*1.0
-    glifo('λ', polilinha([(h*0.6, asc-h*0.1), (lw2-h*0.5, h*0.1)], h*1.08) + polilinha([(lw2*0.5, xh*0.55), (h*0.5, h*0.1)], h*1.08)
-          + [R(0, asc-h, h*1.6, asc, ch)])
+    lw2 = ow*1.0 + h*0.6
+    def corta(p, q, w, caixa):  # stroke p→q run on past both ends, then cut by the box
+        dx, dy = q[0]-p[0], q[1]-p[1]; l = math.hypot(dx, dy); e = w*2
+        p = (p[0]-dx/l*e, p[1]-dy/l*e); q = (q[0]+dx/l*e, q[1]+dy/l*e)
+        return op(polilinha([p, q], w), [rc(*caixa)], 'i')
+    longo = corta((h*1.2, asc-h/2), (lw2-h*0.55, 0), h*1.08, (0, 0, lw2, asc))
+    xm = h*1.2 + (lw2-h*1.75)*0.5; ymeio = asc - h/2 - (asc-h/2)*0.5
+    curto = corta((xm, ymeio), (h*0.55, 0), h*1.08, (0, 0, lw2, ymeio))
+    xf = max(cortes_h(longo, asc-h+0.5))   # the flag ends flush with the stroke's right edge
+    glifo('λ', longo + curto + [R(0, asc-h, xf, asc, ch)])
     mapa[0x3BC] = cmap[0xB5]; feitos['μ'] = (contornos(gs, cmap[0xB5]), hmtx[cmap[0xB5]][0])
     apelido('ν', 'v')
-    glifo('ξ', zeta([R(h*0.6, (asc+h)/2-h/2, zw*0.85, (asc+h)/2+h/2)]))
+    glifo('ξ', zeta([R(h*0.6, (asc+t)/2-t/2, zw*0.85, (asc+t)/2+t/2)]))
     apelido('ο', 'o')
     pw2 = ow*1.12
-    glifo('π', [R(0, xh-h, pw2, xh, ci), R(pw2*0.18, 0, pw2*0.18+h, xh, ch), R(pw2*0.78-h, 0, pw2*0.78, xh, ch)])
+    glifo('π', [R(0, xh-t, pw2, xh), R(pw2*0.18, 0, pw2*0.18+h, xh, ch), R(pw2*0.78-h, 0, pw2*0.78, xh, ch)])
     glifo('ρ', o + [R(bo[0], desc, bo[0]+h, h*2, ch)])
     glifo('ς', c_ + [R(bc[2]-h*1.1, desc, bc[2], h, ch)])
-    glifo('σ', o + [R((bo[0]+bo[2])/2, xh-h, bo[2]+ow*0.32, xh, ch)])
+    tO = cortes_v(o, (bo[0]+bo[2])/2); tO = tO[-1]-tO[-2]   # top stroke of o
+    glifo('σ', o + [rc((bo[0]+bo[2])/2, xh-tO, bo[2]+ow*0.32, xh, tr=ch, br=ch)])
     tw = ow*0.95
-    glifo('τ', [R(0, xh-h, tw, xh, ch), R(tw/2-h/2, 0, tw/2+h/2, xh, ch), R(tw/2-h/2, 0, tw/2+h*1.4, h, ch)])
+    glifo('τ', [R(0, xh-t, tw, xh, ch), R(tw/2-h/2, 0, tw/2+h/2, xh, ch), R(tw/2-h/2, 0, tw/2+h*1.4, t, ch)])
     u = C('u'); bu = bbox(u)
     glifo('υ', u)
     glifo('φ', anel(0, 0, ow*1.15, xh, h, ci*1.4) + [R(ow*1.15/2-h/2, desc, ow*1.15/2+h/2, asc*0.92, ch)])
     x = C('x'); bx = bbox(x)
     glifo('χ', [[(px, desc + (py-bx[1])*(xh-desc)/(bx[3]-bx[1])) for px, py in c] for c in x])
-    glifo('ψ', u + [R((bu[0]+bu[2])/2-h/2, desc, (bu[0]+bu[2])/2+h/2, asc*0.92, ch)])
+    # ψ: u widened in the middle so the stem has room on both sides
+    cw = bu[2]-bu[0]-2*h; cc = max(cw*0.55, h*0.75); dxu = max(0, 2*cc+h-cw)
+    mx = (bu[0]+bu[2])/2
+    uu = [[(x+dxu if x > mx else x, y) for x, y in c] for c in u]
+    glifo('ψ', uu + [R(mx+dxu/2-h/2, desc, mx+dxu/2+h/2, asc*0.92, ch)])
     ww = ow*1.45
     glifo('ω', [[(0, xh), (h, xh), (h, ci+h*0.6), (ci+h*0.6, h), (ww/2-h/2, h), (ww/2-h/2, xh*0.62), (ww/2+h/2, xh*0.62), (ww/2+h/2, h),
                  (ww-ci-h*0.6, h), (ww-h, ci+h*0.6), (ww-h, xh), (ww, xh), (ww, ci), (ww-ci, 0), (ci, 0), (0, ci)][::-1]])

@@ -23,11 +23,17 @@ Rajpurohit and Jyotish Sonowal at Indian Type Foundry (2014) and released
 under the SIL Open Font License 1.1. Rajdhani does not declare a Reserved
 Font Name; the modified fonts still have a name of their own.
 
-Character set (both families, 494 characters plus spaces): Basic Latin, Latin-1
-Supplement, Latin Extended-A, the complete monotonic Greek alphabet,
+Character set (both families, 791 characters plus spaces and combining
+marks): Basic Latin, Latin-1 Supplement, Latin Extended-A, the complete
+monotonic Greek alphabet, Cyrillic and Cyrillic Supplement (U+0400–052F),
 general punctuation, superiors and inferiors, fractions, arrows, math
 symbols and currency signs. It covers the languages of Western and Central
-Europe written in the Latin alphabet, and modern Greek.
+Europe written in the Latin alphabet, modern Greek, and most languages
+written in Cyrillic (Russian, Ukrainian, Belarusian, Bulgarian,
+Serbian, Macedonian, Kazakh, Kyrgyz, Tatar, Bashkir, Chuvash, Mongolian,
+Tajik, Uzbek, Abkhaz, Chukchi, Komi (Molodtsov), Kurdish Cyrillic and
+others), plus the historic letters of Church Slavonic that are in the
+Cyrillic block.
 
 The fonts are built by scripts/build.py from the Rajdhani files in
 sources/Rajdhani/. Nothing is edited by hand, so every change below is
@@ -36,6 +42,27 @@ reproducible.
 
 ChangeLog
 ---------
+
+2026-12-09 (Haunted Forge) Haunted Bevel Version 1.100
+- Added the whole Cyrillic block (U+0400–04FF, 256 characters), built by
+  scripts/cyrillic.py from the measurements of H, E, O, N, K and P:
+  letters shared with Latin use the Latin glyphs; most lowercase letters
+  are small capitals scaled to the x-height and thickened back to the same
+  stem; б, ф, ђ, ѣ and others have their own lowercase forms; tails, hooks
+  and descenders for the languages of Central Asia and the Caucasus; the
+  historic letters of Church Slavonic, its combining signs (titlo,
+  breathings, pokrytie, the hundred-thousands and millions signs) and the
+  thousands sign.
+- Added the Cyrillic Supplement (U+0500–052F, 48 characters): the Komi
+  (Molodtsov) letters, Ԑ ԑ, the letters with hooks and descenders for
+  Abkhaz, Chukchi, Khanty and others (Ԓ Ԡ Ԣ Ԥ Ԧ Ԩ Ԯ), the ligatures Ԕ Ԗ
+  Ԙ Ԫ Ԭ, and Kurdish Ԛ Ԝ (the same shapes as Q and W).
+- GDEF table: the combining signs are marked as marks.
+- Bold and other heavy weights: the breve keeps an open cup (it looked like
+  a macron); Greek Θ, ψ, β, λ redrawn without notches; the bars of Γ, Ξ, ζ,
+  ξ, π, σ, τ and δ have the thickness of E's bars and small corner cuts.
+- Mono: very wide letters (Ш, Љ, Ǌ, Ĳ…) get thinner stems where needed so
+  their counters stay open; accents are only narrowed, never thickened.
 
 2026-12-08 (Haunted Forge) Haunted Bevel Version 1.000
 - Derived from Rajdhani Version 1.201 (Regular, Medium, SemiBold, Bold).
@@ -77,7 +104,7 @@ web-address (W) and description (D). This list is in alphabetical order.
 N: Haunted Forge
 W: https://github.com/HauntedCrusader/haunted-bevel-font
 D: Haunted Bevel and Haunted Bevel Mono (chamfered design, Greek,
-   extended Latin, Mono family, build scripts)
+   Cyrillic, extended Latin, Mono family, build scripts)
 
 N: Indian Type Foundry (Satya Rajpurohit, Jyotish Sonowal)
 E: info@indiantypefoundry.com

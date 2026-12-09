@@ -9,7 +9,7 @@ Reads sources/Rajdhani/*.woff2 and writes:
 
 Steps for every weight: remove Rajdhani's hinting, chamfer every rounded
 corner (k = 0.5), redraw accents and punctuation with straight lines and 45°,
-add the missing Latin characters and the Greek alphabet,
+add the missing Latin characters, the Greek alphabet and Cyrillic,
 drop Devanagari, (Mono only) make every glyph the same width, set names and
 metadata, then autohint with ttfautohint.
 """
@@ -24,11 +24,12 @@ from fontTools.ttLib import TTFont
 sys.path.insert(0, str(Path(__file__).parent))
 from chamfer import strip_hinting, chamfer, set_names, square_chamfers  # noqa: E402
 from extend import add_western, add_greek, drop_devanagari  # noqa: E402
+from cyrillic import add_cyrillic  # noqa: E402
 from monospace import make_monospace  # noqa: E402
 from marks import apply as redraw_marks  # noqa: E402
 
-VERSION = "1.000"
-RELEASED = "Tue Dec 08 00:00:00 2026"  # head.created/modified: same build, same bytes
+VERSION = "1.100"
+RELEASED = "Wed Dec 09 00:00:00 2026"  # head.created/modified: same build, same bytes
 YEAR = "2026"
 REPO = "https://github.com/HauntedCrusader/haunted-bevel-font"
 CHAMFER = 0.5        # half of every corner curve becomes the cut
@@ -194,6 +195,26 @@ def tidy(f, mono, stem):
         glyf.setGlyphOrder(new)
 
 
+def gdef(f):
+    """Mark the combining signs (Church Slavonic titlo, breathings…) as marks,
+    everything else as base glyphs, so layout engines treat them right."""
+    from fontTools.ttLib import newTable
+    from fontTools.ttLib.tables import otTables
+    import unicodedata
+    cmap = f.getBestCmap()
+    marcas = {n for u, n in cmap.items() if unicodedata.category(chr(u)) in ("Mn", "Me")}
+    classes = {}
+    for n in f.getGlyphOrder():
+        if n in marcas: classes[n] = 3
+        elif f["hmtx"][n][0] > 0: classes[n] = 1
+    t = newTable("GDEF"); t.table = otTables.GDEF(); t.table.Version = 0x00010000
+    gcd = otTables.GlyphClassDef(); gcd.classDefs = classes
+    t.table.GlyphClassDef = gcd
+    for a in ("AttachList", "LigCaretList", "MarkAttachClassDef"):
+        setattr(t.table, a, None)
+    f["GDEF"] = t
+
+
 def build(family, prefix, mono, style):
     f = TTFont(SOURCES / f"Rajdhani-{style}.woff2", recalcTimestamp=False)
     f.flavor = None
@@ -202,6 +223,7 @@ def build(family, prefix, mono, style):
     redraw_marks(f, MARKS)
     add_western(f)
     add_greek(f)
+    add_cyrillic(f)
     drop_devanagari(f)
     stem = stem_width(f)
     if mono:
@@ -209,6 +231,7 @@ def build(family, prefix, mono, style):
     else:
         f["OS/2"].recalcAvgCharWidth(f)
     tidy(f, mono, stem)
+    gdef(f)
     set_names(f, family, style)
     metadata(f, family, style)
 

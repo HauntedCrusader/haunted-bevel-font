@@ -217,11 +217,12 @@ class Marks:
 
     def breve(self, box):
         X0, Y0, X1, Y1 = box
-        t = self.t; h = Y1 - Y0
-        w = min(X1 - X0, h * 2.2)
+        h = Y1 - Y0
+        t = min(self.t, h * 0.5)          # heavy weights: a lighter stroke, so the cup stays open
+        w = max(min(X1 - X0, h * 2.2), t * 3.4)
         cx = (X0 + X1) / 2
         x0, x1 = cx - w / 2 + t / 2, cx + w / 2 - t / 2
-        y0, y1 = Y0 + t / 2, Y0 + h * 0.85
+        y0, y1 = Y0 + t / 2, Y0 + max(h * 0.85, t * 1.6)
         return [stroke([(x0, y1), (x0, y0), (x1, y0), (x1, y1)], t, chamfer=min(t * 0.9, (x1 - x0) / 3))]
 
     def macron(self, box):

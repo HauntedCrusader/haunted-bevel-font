@@ -45,6 +45,15 @@ def engordar_h(pts, d):
         else: out.append((x, p[1]))
     return out
 
+def _cortes_h(cs, y):
+    xs = []
+    for c in cs:
+        for i in range(len(c)):
+            (x0, y0), (x1, y1) = c[i], c[(i + 1) % len(c)]
+            if (y0 - y) * (y1 - y) < 0:
+                xs.append(x0 + (x1 - x0) * (y - y0) / (y1 - y0))
+    return xs
+
 def barra(x0, x1, y0, y1, c):
     """Chamfered rectangle, clockwise."""
     return [(x0, y1-c), (x0+c, y1), (x1-c, y1), (x1, y1-c), (x1, y0+c), (x1-c, y0), (x0+c, y0), (x0, y0+c)]
@@ -69,11 +78,22 @@ def make_monospace(f, W, margem=30):
         maxi = W - 2*margem
         sx = min(1, maxi / tinta) if tinta else 1
         d = haste*(1-sx)/2 if sx < 1 else 0
+        if d:
+            # very wide letters (Ш, Љ, Ѩ, Ǌ…): thicken back only as far as the counters
+            # stay open — at least half a stem between strokes
+            ys_ = [p[1] for c in cs for p in c]; y0_, y1_ = min(ys_), max(ys_)
+            n = max(len(_cortes_h(cs, y0_ + (y1_ - y0_) * k)) // 2 for k in (0.2, 0.35, 0.5, 0.65, 0.8))
+            if n > 1:
+                cmin = max(haste * 0.55, 40)
+                s_max = (maxi - (n - 1) * cmin) / n          # widest stem that leaves cmin between strokes
+                d = min(d, max(0, (s_max - haste * sx) / 2))
         dx = (W - tinta*sx)/2
         nc = []
         for c in cs:
             pts = [((x-xmin)*sx + dx, y) for x, y in c]
-            if d: pts = engordar_h(pts, d)
+            ys_c = [y for _, y in c]
+            acento = min(ys_c) > xh * 0.95 and max(ys_c) - min(ys_c) < cap * 0.3   # dots, titlo…: squeeze only
+            if d and not acento: pts = engordar_h(pts, d)
             nc.append(pts)
         ch_ = inv.get(nome, '')
         if ch_: ch_ = {'ı': 'i', 'ȷ': 'j', 'Ι': 'I'}.get(ch_, unicodedata.normalize('NFD', ch_)[0])

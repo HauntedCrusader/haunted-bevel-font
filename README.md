@@ -1,21 +1,27 @@
 <p align="center">
-  <img src="documentation/haunted-bevel.png" alt="Haunted Bevel — a sci-fi typeface with chamfered corners. Four weights, a Mono, Latin and Greek." width="100%">
+  <img src="documentation/haunted-bevel.png" alt="Haunted Bevel — a sci-fi typeface with chamfered corners. Four weights, a Mono, Latin, Greek and Cyrillic." width="100%">
 </p>
 
 # Haunted Bevel
 
-A sci-fi typeface with chamfered corners, derived from
-[Rajdhani](https://fonts.google.com/specimen/Rajdhani). It is the typeface
-of [Haunted Forge](https://hauntedforge.com) and its design system,
-and it is free for anyone to use under the
+A sci-fi typeface with chamfered corners for Latin, Greek and Cyrillic,
+derived from [Rajdhani](https://fonts.google.com/specimen/Rajdhani). It is
+the typeface of [Haunted Forge](https://hauntedforge.com) and its design
+system, and it is free for anyone to use under the
 [SIL Open Font License 1.1](OFL.txt).
 
 - **Two families:** Haunted Bevel (proportional) and Haunted Bevel Mono
   (every glyph the same width).
 - **Four weights each:** Regular 400, Medium 500, SemiBold 600, Bold 700.
-- **494 characters:** full Latin for the languages of Western and Central
-  Europe, the complete modern Greek alphabet, superiors, fractions, arrows,
-  math and currency signs.
+- **791 characters:** full Latin for the languages of Western and Central
+  Europe, the complete modern Greek alphabet, all of Cyrillic and the
+  Cyrillic Supplement (U+0400–052F), superiors, fractions, arrows, math and
+  currency signs.
+- **Cyrillic:** Russian, Ukrainian,
+  Belarusian, Bulgarian, Serbian, Macedonian, Kazakh, Kyrgyz, Tatar, Bashkir,
+  Chuvash, Mongolian, Tajik, Uzbek, Abkhaz, Chukchi, Komi (Molodtsov), Kurdish
+  Cyrillic and more, plus the historic letters and signs of Church Slavonic
+  that are in the Cyrillic block.
 - **TTF** for your computer, **WOFF2** for the web, hinted for small sizes.
 
 <p align="center">
@@ -49,12 +55,12 @@ code, pre { font-family: "Haunted Bevel Mono", monospace; }
 h1 { font-weight: 700; }
 ```
 
-Each weight is about 30 KB.
+Each weight is about 43 KB.
 
 ## Characters
 
 <p align="center">
-  <img src="documentation/characters.png" alt="All 494 characters of Haunted Bevel." width="100%">
+  <img src="documentation/characters.png" alt="All 791 characters of Haunted Bevel." width="100%">
 </p>
 
 ## Haunted Bevel Mono
@@ -86,6 +92,7 @@ python scripts/specimens.py      # optional: the pictures in documentation/,
 | [`scripts/chamfer.py`](scripts/chamfer.py) | Turns every rounded corner into a chamfer |
 | [`scripts/marks.py`](scripts/marks.py) | Redraws accents and punctuation with straight lines and 45° |
 | [`scripts/extend.py`](scripts/extend.py) | Adds the missing Latin characters and the Greek alphabet; removes Devanagari |
+| [`scripts/cyrillic.py`](scripts/cyrillic.py) | Adds Cyrillic and the Cyrillic Supplement, built from the font's own measurements |
 | [`scripts/monospace.py`](scripts/monospace.py) | Makes the Mono family |
 
 What changed from Rajdhani, step by step, is in [FONTLOG.txt](FONTLOG.txt).
@@ -95,7 +102,6 @@ What changed from Rajdhani, step by step, is in [FONTLOG.txt](FONTLOG.txt).
 Planned for future versions:
 
 - [ ] Kerning, for better spacing between pairs like AV, To and Ty
-- [ ] Cyrillic
 - [ ] Vietnamese
 - [ ] Devanagari (Hindi), redrawn in the chamfered style
 - [ ] Box-drawing and block characters in the Mono, for terminal interfaces

@@ -58,11 +58,11 @@ svg {{ position: absolute; inset: 0; }}
 <div class="title">
   <div style="font-size:124px;font-weight:700;line-height:.95;letter-spacing:.01em">Haunted<br>Bevel</div>
   <div style="font-size:28px;font-weight:500;color:{DIM};margin-top:20px">
-    A sci-fi typeface with chamfered corners. Four weights, a Mono, Latin and Greek.</div>
+    A sci-fi typeface with chamfered corners. Four weights, a Mono, Latin, Greek and Cyrillic.</div>
 </div>
 <div class="bottom">
   <div class="sig"><b>@</b>HauntedCrusader</div>
-  <div style="font-family:'Haunted Bevel Mono';font-size:22px;color:{FAINT}">Aa Bb Cc 0123456789 Αα Ωω</div>
+  <div style="font-family:'Haunted Bevel Mono';font-size:22px;color:{FAINT}">Aa Bb 0123456789 Αα Ωω Жж Яя</div>
 </div></body></html>"""
 
 
@@ -74,7 +74,7 @@ def weights():
             rows += (f'<div style="display:flex;gap:28px;align-items:baseline;border-top:1px solid {LINE};padding:12px 0">'
                      f'<span class="label" style="width:120px">{n} {w}</span>'
                      f'<span style="font-family:\'{fam}\';font-weight:{w};font-size:38px;white-space:nowrap">'
-                     f'The forge never stops. A forja não para.</span></div>')
+                     f'The forge never stops · Σιδηρουργείο · Кузница</span></div>')
     return BASE + rows + "</body></html>"
 
 
@@ -86,6 +86,7 @@ def characters():
         ("Basic Latin", lambda u: u < 0x80),
         ("Latin-1 and Latin Extended", lambda u: 0x80 <= u < 0x300),
         ("Greek", lambda u: 0x370 <= u < 0x400),
+        ("Cyrillic", lambda u: 0x400 <= u < 0x530),
         ("Punctuation, symbols, currencies", lambda u: u >= 0x2000 or 0x300 <= u < 0x370),
     ]
     body = ""
@@ -108,7 +109,7 @@ for (const tool of tools.filter((t) => t.free)) {
   console.log(`${tool.name.padEnd(24)} → ${tool.url}`);
 }
 
-// 0O 1lI|  {}[]()  <= >= != ===  ½ ¼  α β γ  € £ ¥ ₿''')
+// 0O 1lI|  {}[]()  <= >= != ===  ½ ¼  α β γ  ж я ғ  € ₽ ₿''')
     return BASE + f"""
 <div class="frame"><pre style="font-family:'Haunted Bevel Mono';font-size:22px;line-height:1.6;color:{INK}">{code}</pre></div>
 </body></html>"""
