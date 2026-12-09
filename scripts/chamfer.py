@@ -1,7 +1,7 @@
 """Chamfer Rajdhani: every rounded corner (a quadratic curve between two
 straight segments) becomes a straight cut. k = size of the cut relative to
 the original radius (1 = the whole curve becomes the cut; 0 = sharp corner).
-Haunted Tempera uses k = 0.5."""
+Haunted Bevel uses k = 0.5."""
 import math
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
@@ -134,7 +134,7 @@ class ChamferPen:
 def set_names(f, familia, estilo):
     """Names for Windows/macOS: Regular and Bold form the basic style-linked
     pair; the other weights get their own family in name ID 1
-    ("Haunted Tempera Medium") and the typographic family in IDs 16/17."""
+    ("Haunted Bevel Medium") and the typographic family in IDs 16/17."""
     n = f['name']
     ribbi = estilo in ("Regular", "Bold")
     ps = f"{familia.replace(' ', '')}-{estilo.replace(' ', '')}"

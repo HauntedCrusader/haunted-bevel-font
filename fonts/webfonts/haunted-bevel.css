@@ -1,0 +1,66 @@
+/* Haunted Bevel — https://github.com/HauntedCrusader/haunted-bevel-font
+   SIL Open Font License 1.1. Copy this file next to the .woff2 files. */
+
+@font-face {
+  font-family: "Haunted Bevel";
+  src: url("HauntedBevel-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Bevel";
+  src: url("HauntedBevel-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Bevel";
+  src: url("HauntedBevel-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Bevel";
+  src: url("HauntedBevel-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Bevel Mono";
+  src: url("HauntedBevelMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Bevel Mono";
+  src: url("HauntedBevelMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Bevel Mono";
+  src: url("HauntedBevelMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haunted Bevel Mono";
+  src: url("HauntedBevelMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

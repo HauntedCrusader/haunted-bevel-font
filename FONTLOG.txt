@@ -1,24 +1,24 @@
-FONTLOG for Haunted Tempera
+FONTLOG for Haunted Bevel
 ===========================
 
-This file provides detailed information on the Haunted Tempera font
+This file provides detailed information on the Haunted Bevel font
 software. This information should be distributed along with the Haunted
-Tempera fonts and any derivative works.
+Bevel fonts and any derivative works.
 
 
 Basic Font Information
 ----------------------
 
-Haunted Tempera is a sci-fi typeface with chamfered corners, made for the
+Haunted Bevel is a sci-fi typeface with chamfered corners, made for the
 interfaces of Haunted Forge and its design system (HDS). It comes in two
 families, each in four weights (Regular 400, Medium 500, SemiBold 600,
 Bold 700):
 
-- Haunted Tempera: proportional, for interfaces, headings and text.
-- Haunted Tempera Mono: every glyph has the same width, for code, tables
+- Haunted Bevel: proportional, for interfaces, headings and text.
+- Haunted Bevel Mono: every glyph has the same width, for code, tables
   and numbers that need to line up.
 
-Haunted Tempera is a Modified Version of Rajdhani, designed by Satya
+Haunted Bevel is a Modified Version of Rajdhani, designed by Satya
 Rajpurohit and Jyotish Sonowal at Indian Type Foundry (2014) and released
 under the SIL Open Font License 1.1. Rajdhani does not declare a Reserved
 Font Name; the modified fonts still have a name of their own.
@@ -37,8 +37,9 @@ reproducible.
 ChangeLog
 ---------
 
-2026-12-08 (Haunted Forge) Haunted Tempera Version 1.000
+2026-12-08 (Haunted Forge) Haunted Bevel Version 1.000
 - Derived from Rajdhani Version 1.201 (Regular, Medium, SemiBold, Bold).
+- First published under the working name "Haunted Tempera".
 - Chamfered outlines: every rounded corner became a straight cut at
   exactly 45°, about half the size of the original curve. A curve that
   joins a straight side to a slanted one became a single 45° cut; where a
@@ -48,6 +49,12 @@ ChangeLog
   ª º ¹ ² ³ ¼ ½ ¾ µ ¬ ¤, superior and inferior figures (⁰–⁹, ₀–₉),
   Ĉ ĉ Ĥ ĸ ŉ ſ Ț ț ȷ, the digraphs Ǆ ǅ ǆ Ǉ ǈ ǉ Ǌ ǋ ǌ, ‐ ‑ ‒ ― ′ ″ ‛ ‟ ‽,
   ← ↑ → ↓, ∞ √ ∑ ∏, №, ₽ ₱ ₩ ₴ ₿ ₺, and Greek Ω and Δ.
+- Accents and punctuation redrawn with straight lines and 45° only:
+  square dots, the acute and grave as 45° bars, the circumflex and caron
+  as chevrons, a pointed zigzag tilde, an octagonal ring, a squared breve,
+  a 45° comma (also for quotes, comma below and the ď ľ ť apostrophe), a
+  stub-and-tail cedilla and ogonek, chevron guillemets, a three-stroke
+  asterisk, and parentheses and braces with 45° ends.
 - Added the complete monotonic Greek alphabet: capitals, lowercase, final
   sigma, tonos, dialytika and Greek punctuation.
 - Removed Devanagari (and the OpenType rules, which were all for
@@ -68,8 +75,8 @@ If you make modifications be sure to add your name (N), email (E),
 web-address (W) and description (D). This list is in alphabetical order.
 
 N: Haunted Forge
-W: https://github.com/HauntedCrusader/haunted-tempera-font
-D: Haunted Tempera and Haunted Tempera Mono (chamfered design, Greek,
+W: https://github.com/HauntedCrusader/haunted-bevel-font
+D: Haunted Bevel and Haunted Bevel Mono (chamfered design, Greek,
    extended Latin, Mono family, build scripts)
 
 N: Indian Type Foundry (Satya Rajpurohit, Jyotish Sonowal)

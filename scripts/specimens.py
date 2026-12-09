@@ -19,12 +19,12 @@ DOC = ROOT / "documentation"
 INK, DIM, FAINT, BG, LINE = "#F0F3F4", "#B4BCCA", "#7E8796", "#000", "rgba(255,255,255,.16)"
 
 BASE = f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@import url("{(WEB / 'haunted-tempera.css').as_uri()}");
+@import url("{(WEB / 'haunted-bevel.css').as_uri()}");
 * {{ box-sizing: border-box; margin: 0; }}
 html, body {{ background: {BG}; color: {INK}; }}
 body {{ position: relative; z-index: 0; }}
-body {{ width: 1280px; padding: 56px 64px; font-family: "Haunted Tempera"; }}
-.label {{ font-family: "Haunted Tempera Mono"; font-size: 14px; color: {FAINT};
+body {{ width: 1280px; padding: 56px 64px; font-family: "Haunted Bevel"; }}
+.label {{ font-family: "Haunted Bevel Mono"; font-size: 14px; color: {FAINT};
           text-transform: uppercase; letter-spacing: .08em; }}
 .frame {{ --c: 24px; position: relative; padding: 40px 44px; }}
 .frame::before, .frame::after {{ content: ""; position: absolute; z-index: -1;
@@ -49,27 +49,27 @@ svg {{ position: absolute; inset: 0; }}
 .title {{ position: absolute; left: 96px; top: 150px; }}
 .bottom {{ position: absolute; left: 96px; right: 96px; bottom: 96px;
            display: flex; justify-content: space-between; align-items: baseline; }}
-.sig {{ font-family: "Haunted Tempera Mono"; font-size: 22px; color: {DIM}; }}
+.sig {{ font-family: "Haunted Bevel Mono"; font-size: 22px; color: {DIM}; }}
 .sig b {{ color: {INK}; font-weight: 400; }}
 </style>
 <svg width="{W}" height="{H}"><polygon points="{frame}" fill="none"
   stroke="rgba(255,255,255,.28)" stroke-width="1"/></svg>
 <div class="top label">SIL Open Font License 1.1 · derived from Rajdhani</div>
 <div class="title">
-  <div style="font-size:124px;font-weight:700;line-height:.95;letter-spacing:.01em">Haunted<br>Tempera</div>
+  <div style="font-size:124px;font-weight:700;line-height:.95;letter-spacing:.01em">Haunted<br>Bevel</div>
   <div style="font-size:28px;font-weight:500;color:{DIM};margin-top:20px">
     A sci-fi typeface with chamfered corners. Four weights, a Mono, Latin and Greek.</div>
 </div>
 <div class="bottom">
   <div class="sig"><b>@</b>HauntedCrusader</div>
-  <div style="font-family:'Haunted Tempera Mono';font-size:22px;color:{FAINT}">Aa Bb Cc 0123456789 Αα Ωω</div>
+  <div style="font-family:'Haunted Bevel Mono';font-size:22px;color:{FAINT}">Aa Bb Cc 0123456789 Αα Ωω</div>
 </div></body></html>"""
 
 
 def weights():
     rows = ""
-    for fam in ("Haunted Tempera", "Haunted Tempera Mono"):
-        rows += f'<div class="label" style="margin:{0 if fam == "Haunted Tempera" else 40}px 0 14px">{fam}</div>'
+    for fam in ("Haunted Bevel", "Haunted Bevel Mono"):
+        rows += f'<div class="label" style="margin:{0 if fam == "Haunted Bevel" else 40}px 0 14px">{fam}</div>'
         for w, n in ((400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold")):
             rows += (f'<div style="display:flex;gap:28px;align-items:baseline;border-top:1px solid {LINE};padding:12px 0">'
                      f'<span class="label" style="width:120px">{n} {w}</span>'
@@ -79,7 +79,7 @@ def weights():
 
 
 def characters():
-    f = TTFont(WEB / "HauntedTempera-Regular.woff2")
+    f = TTFont(WEB / "HauntedBevel-Regular.woff2")
     chars = sorted(u for u in f.getBestCmap()
                    if unicodedata.category(chr(u))[0] not in "CZM")
     groups = [
@@ -97,11 +97,11 @@ def characters():
     css = (f"<style>div > span {{ display:flex;align-items:center;justify-content:center;height:48px;"
            f"font-size:28px;border-right:1px solid {LINE};border-bottom:1px solid {LINE}; }}</style>")
     return BASE + css + f'<div style="margin-top:-28px">{body}</div><div class="label" style="margin-top:20px">' \
-        f'{len(chars)} characters · the same set in Haunted Tempera Mono</div></body></html>'
+        f'{len(chars)} characters · the same set in Haunted Bevel Mono</div></body></html>'
 
 
 def mono():
-    code = html.escape('''// Haunted Tempera Mono
+    code = html.escape('''// Haunted Bevel Mono
 const tools = await fetch("/api/tools").then((r) => r.json());
 
 for (const tool of tools.filter((t) => t.free)) {
@@ -110,13 +110,13 @@ for (const tool of tools.filter((t) => t.free)) {
 
 // 0O 1lI|  {}[]()  <= >= != ===  ½ ¼  α β γ  € £ ¥ ₿''')
     return BASE + f"""
-<div class="frame"><pre style="font-family:'Haunted Tempera Mono';font-size:22px;line-height:1.6;color:{INK}">{code}</pre></div>
+<div class="frame"><pre style="font-family:'Haunted Bevel Mono';font-size:22px;line-height:1.6;color:{INK}">{code}</pre></div>
 </body></html>"""
 
 
 def main():
     DOC.mkdir(exist_ok=True)
-    pages = {"haunted-tempera.png": banner(), "weights.png": weights(),
+    pages = {"haunted-bevel.png": banner(), "weights.png": weights(),
              "characters.png": characters(), "mono.png": mono()}
     with sync_playwright() as p:
         browser = p.chromium.launch()

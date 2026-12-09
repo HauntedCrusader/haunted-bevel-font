@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="documentation/haunted-tempera.png" alt="Haunted Tempera — a sci-fi typeface with chamfered corners. Four weights, a Mono, Latin and Greek." width="100%">
+  <img src="documentation/haunted-bevel.png" alt="Haunted Bevel — a sci-fi typeface with chamfered corners. Four weights, a Mono, Latin and Greek." width="100%">
 </p>
 
-# Haunted Tempera
+# Haunted Bevel
 
 A sci-fi typeface with chamfered corners, derived from
 [Rajdhani](https://fonts.google.com/specimen/Rajdhani). It is the typeface
@@ -10,7 +10,7 @@ of [Haunted Forge](https://hauntedforge.com) and its design system,
 and it is free for anyone to use under the
 [SIL Open Font License 1.1](OFL.txt).
 
-- **Two families:** Haunted Tempera (proportional) and Haunted Tempera Mono
+- **Two families:** Haunted Bevel (proportional) and Haunted Bevel Mono
   (every glyph the same width).
 - **Four weights each:** Regular 400, Medium 500, SemiBold 600, Bold 700.
 - **494 characters:** full Latin for the languages of Western and Central
@@ -19,7 +19,7 @@ and it is free for anyone to use under the
 - **TTF** for your computer, **WOFF2** for the web, hinted for small sizes.
 
 <p align="center">
-  <img src="documentation/weights.png" alt="The four weights of Haunted Tempera and Haunted Tempera Mono." width="100%">
+  <img src="documentation/weights.png" alt="The four weights of Haunted Bevel and Haunted Bevel Mono." width="100%">
 </p>
 
 ## Download
@@ -40,30 +40,30 @@ for everything at once):
 Copy the `fonts/webfonts/` folder into your site and link the CSS file:
 
 ```html
-<link rel="stylesheet" href="webfonts/haunted-tempera.css">
+<link rel="stylesheet" href="webfonts/haunted-bevel.css">
 ```
 
 ```css
-body { font-family: "Haunted Tempera", sans-serif; }
-code, pre { font-family: "Haunted Tempera Mono", monospace; }
+body { font-family: "Haunted Bevel", sans-serif; }
+code, pre { font-family: "Haunted Bevel Mono", monospace; }
 h1 { font-weight: 700; }
 ```
 
-Each weight is about 40 KB.
+Each weight is about 30 KB.
 
 ## Characters
 
 <p align="center">
-  <img src="documentation/characters.png" alt="All 494 characters of Haunted Tempera." width="100%">
+  <img src="documentation/characters.png" alt="All 494 characters of Haunted Bevel." width="100%">
 </p>
 
-## Haunted Tempera Mono
+## Haunted Bevel Mono
 
 The same design with every glyph the same width, for code, terminals and
 tables. Zero has a bar; `1`, `l` and `I` have serifs so they never look alike.
 
 <p align="center">
-  <img src="documentation/mono.png" alt="A JavaScript sample set in Haunted Tempera Mono." width="100%">
+  <img src="documentation/mono.png" alt="A JavaScript sample set in Haunted Bevel Mono." width="100%">
 </p>
 
 ## Build from source
@@ -84,6 +84,7 @@ python scripts/specimens.py      # optional: the pictures in documentation/,
 | --- | --- |
 | [`scripts/build.py`](scripts/build.py) | Runs every step below for both families and all four weights, sets names and metadata, hints with ttfautohint |
 | [`scripts/chamfer.py`](scripts/chamfer.py) | Turns every rounded corner into a chamfer |
+| [`scripts/marks.py`](scripts/marks.py) | Redraws accents and punctuation with straight lines and 45° |
 | [`scripts/extend.py`](scripts/extend.py) | Adds the missing Latin characters and the Greek alphabet; removes Devanagari |
 | [`scripts/monospace.py`](scripts/monospace.py) | Makes the Mono family |
 
@@ -104,12 +105,12 @@ Planned for future versions:
 
 ## License
 
-Haunted Tempera is licensed under the [SIL Open Font License 1.1](OFL.txt):
+Haunted Bevel is licensed under the [SIL Open Font License 1.1](OFL.txt):
 you can use it for free in any project, personal or commercial, and you can
 modify and share it. You cannot sell the fonts by themselves, and modified
 versions must stay under the same license.
 
-Haunted Tempera is a modified version of Rajdhani by Indian Type Foundry
+Haunted Bevel is a modified version of Rajdhani by Indian Type Foundry
 (Satya Rajpurohit, Jyotish Sonowal), also under the OFL. Indian Type
 Foundry is credited as the author of the original design; it is not
-affiliated with Haunted Tempera and does not endorse it.
+affiliated with Haunted Bevel and does not endorse it.

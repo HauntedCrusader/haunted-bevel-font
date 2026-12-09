@@ -25,6 +25,11 @@ def contornos(gs, nome):
             cur = None
     return cs
 
+def _bkey(c):
+    """Identify a contour by its box (start point and rounding may differ)."""
+    b = bbox([c]); return tuple(round(v / 3) for v in b)
+
+
 def bbox(cs):
     xs = [x for c in cs for x, _ in c]; ys = [y for c in cs for _, y in c]
     return min(xs), min(ys), max(xs), max(ys)
@@ -187,8 +192,8 @@ def add_western(f):
     alias(0xAD, '-')  # soft hyphen
     # Missing accented letters (accent copied from a letter that has it)
     def acento_de(com, sem):
-        a, s = C(com), C(sem); conj = {tuple(map(tuple, c)) for c in s}
-        extra = [c for c in a if tuple(map(tuple, c)) not in conj]
+        a, s = C(com), C(sem); conj = {_bkey(c) for c in s}
+        extra = [c for c in a if _bkey(c) not in conj]
         bs = bbox(s); return extra, (bs[0]+bs[2])/2
     def acentuar(cp, base, com, sem):
         ext, cx = acento_de(com, sem); bb = bbox(C(base))
@@ -391,10 +396,10 @@ def add_greek(f):
 
     # ---------- accents ----------
     def extra(com, sem):
-        A, S_ = C(com), C(sem); conj = {tuple(map(tuple, c)) for c in S_}
-        return [c for c in A if tuple(map(tuple, c)) not in conj]
+        A, S_ = C(com), C(sem); conj = {_bkey(c) for c in S_}
+        return [c for c in A if _bkey(c) not in conj]
     agudo = extra('á', 'a'); ba_ = bbox(agudo)
-    tonos = inclinar(agudo, -0.12, ba_[1])  # a little more upright than the acute
+    tonos = agudo  # the acute is already a 45° bar (marks.py)
     tonos = mover(tonos, -bbox(tonos)[0], -bbox(tonos)[1])
     tb = bbox(tonos); tw_, th = tb[2], tb[3]
     trema = extra('ä', 'a'); bt = bbox(trema); trema = mover(trema, -bt[0], -bt[1]); bt = bbox(trema)

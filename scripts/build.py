@@ -1,14 +1,15 @@
-"""Build Haunted Tempera and Haunted Tempera Mono from Rajdhani.
+"""Build Haunted Bevel and Haunted Bevel Mono from Rajdhani.
 
     pip install -r requirements.txt
     python scripts/build.py
 
 Reads sources/Rajdhani/*.woff2 and writes:
-    fonts/ttf/HauntedTempera-*.ttf, fonts/ttf/HauntedTemperaMono-*.ttf
-    fonts/webfonts/*.woff2 and fonts/webfonts/haunted-tempera.css
+    fonts/ttf/HauntedBevel-*.ttf, fonts/ttf/HauntedBevelMono-*.ttf
+    fonts/webfonts/*.woff2 and fonts/webfonts/haunted-bevel.css
 
 Steps for every weight: remove Rajdhani's hinting, chamfer every rounded
-corner (k = 0.5), add the missing Latin characters and the Greek alphabet,
+corner (k = 0.5), redraw accents and punctuation with straight lines and 45°,
+add the missing Latin characters and the Greek alphabet,
 drop Devanagari, (Mono only) make every glyph the same width, set names and
 metadata, then autohint with ttfautohint.
 """
@@ -24,18 +25,21 @@ sys.path.insert(0, str(Path(__file__).parent))
 from chamfer import strip_hinting, chamfer, set_names, square_chamfers  # noqa: E402
 from extend import add_western, add_greek, drop_devanagari  # noqa: E402
 from monospace import make_monospace  # noqa: E402
+from marks import apply as redraw_marks  # noqa: E402
 
 VERSION = "1.000"
 RELEASED = "Tue Dec 08 00:00:00 2026"  # head.created/modified: same build, same bytes
 YEAR = "2026"
-REPO = "https://github.com/HauntedCrusader/haunted-tempera-font"
+REPO = "https://github.com/HauntedCrusader/haunted-bevel-font"
 CHAMFER = 0.5        # half of every corner curve becomes the cut
 MONO_WIDTH = 540     # advance width of every glyph in the Mono (units per em: 1000)
+# Accents and punctuation, redrawn with straight lines and 45° only
+MARKS = {"dots": "square", "comma": "wedge", "tilde": "sharp", "cedilla": "tail"}
 
 FAMILIES = [
     # (family name, file prefix, monospaced?)
-    ("Haunted Tempera", "HauntedTempera", False),
-    ("Haunted Tempera Mono", "HauntedTemperaMono", True),
+    ("Haunted Bevel", "HauntedBevel", False),
+    ("Haunted Bevel Mono", "HauntedBevelMono", True),
 ]
 WEIGHTS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
 
@@ -45,7 +49,7 @@ TTF = ROOT / "fonts" / "ttf"
 WEB = ROOT / "fonts" / "webfonts"
 
 COPYRIGHT = (f"Copyright 2014 Indian Type Foundry (Rajdhani, the original design). "
-             f"Copyright {YEAR} Haunted Forge (Haunted Tempera).")
+             f"Copyright {YEAR} Haunted Forge (Haunted Bevel).")
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 
@@ -54,7 +58,7 @@ def metadata(f, family, style):
     name = f["name"]
     ps = f"{family.replace(' ', '')}-{style}"
     # 7 = trademark: Rajdhani's ("Rajdhani is a trademark of Indian Type
-    # Foundry") does not apply to Haunted Tempera, and there is no new one.
+    # Foundry") does not apply to Haunted Bevel, and there is no new one.
     for nid in (0, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14):
         name.removeNames(nameID=nid)
     name.removeNames(platformID=1)  # old Mac name records
@@ -66,7 +70,7 @@ def metadata(f, family, style):
     put(3, f"{VERSION};NONE;{ps}")
     put(5, f"Version {VERSION}")
     put(8, "Haunted Forge")
-    put(9, "Satya Rajpurohit, Jyotish Sonowal (Rajdhani); Haunted Forge (Haunted Tempera)")
+    put(9, "Satya Rajpurohit, Jyotish Sonowal (Rajdhani); Haunted Forge (Haunted Bevel)")
     put(10, "A sci-fi typeface with chamfered corners, derived from Rajdhani.")
     put(11, REPO)
     put(12, REPO)
@@ -195,6 +199,7 @@ def build(family, prefix, mono, style):
     f.flavor = None
     strip_hinting(f)
     chamfer(f, CHAMFER)
+    redraw_marks(f, MARKS)
     add_western(f)
     add_greek(f)
     drop_devanagari(f)
@@ -227,7 +232,7 @@ def build(family, prefix, mono, style):
 
 def css():
     lines = [
-        "/* Haunted Tempera — https://github.com/HauntedCrusader/haunted-tempera-font",
+        "/* Haunted Bevel — https://github.com/HauntedCrusader/haunted-bevel-font",
         "   SIL Open Font License 1.1. Copy this file next to the .woff2 files. */",
         "",
     ]
@@ -243,7 +248,20 @@ def css():
                 "}",
                 "",
             ]
-    (WEB / "haunted-tempera.css").write_text("\n".join(lines), encoding="utf-8")
+    (WEB / "haunted-bevel.css").write_text("\n".join(lines), encoding="utf-8")
+
+
+def same_clipping(prefix):
+    """usWinAscent/Descent must be the same in every weight and cover the
+    tallest glyph of the family (the Bold's accents reach highest)."""
+    fonts = {st: TTFont(TTF / f"{prefix}-{st}.ttf", recalcTimestamp=False) for st in WEIGHTS}
+    up = max(max(f["OS/2"].usWinAscent, f["head"].yMax) for f in fonts.values())
+    down = max(max(f["OS/2"].usWinDescent, -f["head"].yMin) for f in fonts.values())
+    for st, f in fonts.items():
+        f["OS/2"].usWinAscent, f["OS/2"].usWinDescent = up, down
+        f.save(TTF / f"{prefix}-{st}.ttf")
+        f.flavor = "woff2"
+        f.save(WEB / f"{prefix}-{st}.woff2")
 
 
 def main():
@@ -253,8 +271,9 @@ def main():
         print(family)
         for style in WEIGHTS:
             build(family, prefix, mono, style)
+        same_clipping(prefix)
     css()
-    print("  fonts/webfonts/haunted-tempera.css")
+    print("  fonts/webfonts/haunted-bevel.css")
 
 
 if __name__ == "__main__":
