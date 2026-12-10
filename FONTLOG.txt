@@ -63,6 +63,7 @@ ChangeLog
   ξ, π, σ, τ and δ have the thickness of E's bars and small corner cuts.
 - Mono: very wide letters (Ш, Љ, Ǌ, Ĳ…) get thinner stems where needed so
   their counters stay open; accents are only narrowed, never thickened.
+  Greek ι gets a longer foot, so it fills its cell like i and l do.
 
 2026-12-08 (Haunted Forge) Haunted Bevel Version 1.000
 - Derived from Rajdhani Version 1.201 (Regular, Medium, SemiBold, Bold).

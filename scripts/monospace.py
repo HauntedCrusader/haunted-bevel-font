@@ -60,7 +60,11 @@ def barra(x0, x1, y0, y1, c):
 
 def make_monospace(f, W, margem=30):
     gs = f.getGlyphSet(); glyf = f['glyf']; hmtx = f['hmtx']; cmap = f.getBestCmap()
-    inv = {v: chr(k) for k, v in cmap.items()}
+    # glyph → character; when a glyph serves several characters (Latin I is also
+    # Cyrillic І and Ӏ), the lowest code point names it, so the Latin rules apply
+    inv = {}
+    for k, v in sorted(cmap.items()):
+        inv.setdefault(v, chr(k))
     # stem width: the width of l
     bp = BoundsPen(gs); gs[cmap[ord('l')]].draw(bp); haste = bp.bounds[2]-bp.bounds[0]
     xh, cap = f['OS/2'].sxHeight, f['OS/2'].sCapHeight
@@ -118,6 +122,14 @@ def make_monospace(f, W, margem=30):
             nc.append(barra(hx0-W*0.2, hx1, topo-t, topo, ch))  # top-left serif
             if ch_ == 'i': nc.append(barra(meio-W*0.3, meio+W*0.3, 0, t, ch))
             if ch_ == 'l': nc.append(barra(hx0, hx1+W*0.22, 0, t, ch))
+        elif ch_ == 'ι':
+            # Greek iota: no Latin serifs (it must not read as i), but a longer foot
+            alvo = [c for c in nc if min(y for _, y in c) < xh*0.5]
+            hx0 = min(x for x, _ in alvo[0]); hx1 = hx0 + haste
+            desloc = meio - W*0.12 - (hx0+hx1)/2
+            nc = [[(x+desloc, y) for x, y in c] for c in nc]
+            hx0 += desloc; hx1 += desloc
+            nc.append(barra(hx0, hx1+W*0.3, 0, t, ch))
         elif ch_ == '0':
             # zero with a bar (never confused with O)
             alt = round(cap*0.28)
