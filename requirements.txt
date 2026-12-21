@@ -1,0 +1,13 @@
+# Build the fonts: python scripts/build.py
+#
+# Exact versions, so the build gives the same bytes on every computer (and
+# the build test can compare them). To update a library, change its version
+# here, rebuild, and commit the fonts with the change.
+fonttools[woff]==4.69.1
+brotli==1.2.1
+skia-pathops==0.9.2
+ttfautohint-py==0.6.1
+
+# Only for scripts/specimens.py (README pictures); also run: playwright install chromium
+playwright==1.63.0
+pyoxipng==9.1.1

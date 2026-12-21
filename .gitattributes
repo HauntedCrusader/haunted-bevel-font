@@ -1,0 +1,8 @@
+# Text files are stored and checked out with LF line endings on every
+# system, so a checkout on Windows does not show every file as changed.
+* text=auto eol=lf
+
+# Binaries: never touch them.
+*.ttf   binary
+*.woff2 binary
+*.png   binary

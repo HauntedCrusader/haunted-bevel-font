@@ -1,0 +1,7 @@
+# Tests, code style and font checks, on top of requirements.txt:
+#   pytest                          ruff check scripts tests
+#   python scripts/check_fonts.py   (fontbakery)
+-r requirements.txt
+pytest==9.1.1
+ruff==0.17.7
+fontbakery==1.1.0

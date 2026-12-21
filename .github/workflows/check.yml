@@ -1,0 +1,50 @@
+name: Check
+
+# On every push and pull request: lint, the tests (they include a full build
+# compared byte for byte with the fonts in fonts/) and fontbakery.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: |
+          ruff check scripts tests
+          ruff format --check scripts tests
+
+      - name: Tests (the build gives the committed fonts, byte for byte)
+        run: pytest
+
+      - name: Fontbakery
+        run: python scripts/check_fonts.py --out fontbakery-report
+
+      - name: Upload the fontbakery report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fontbakery-report
+          path: fontbakery-report/
+          if-no-files-found: ignore

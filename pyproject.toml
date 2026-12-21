@@ -1,0 +1,43 @@
+# Tool settings for the build scripts. The fonts themselves are built with
+# `python scripts/build.py` (see README.md); nothing here is installed.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # import order
+    "N",    # naming
+    "B",    # likely bugs
+    "UP",   # modern Python
+    "SIM",  # simpler code
+    "C4",   # comprehensions
+    "RUF",  # ruff's own rules
+]
+ignore = [
+    # The code draws letters of many scripts: Greek and Cyrillic characters
+    # in strings and comments are the point, not a typo.
+    "RUF001", "RUF002", "RUF003",
+    # Shapes are lists of contours and are put together with +
+    # (`letter + [bar]` reads as "the letter and a bar").
+    "RUF005",
+]
+
+[tool.ruff.lint.pep8-naming]
+# fontTools' pen protocol
+extend-ignore-names = ["moveTo", "lineTo", "qCurveTo", "curveTo", "closePath", "endPath", "addComponent"]
+
+[tool.ruff.lint.per-file-ignores]
+# Glyph geometry follows the usual math names: a box is (x0, y0, x1, y1),
+# a point is (x, y) and W, H, R are widths, heights and radii.
+"scripts/haunted_bevel/*" = ["N803", "N806"]
+"tests/*" = ["N803", "N806"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]

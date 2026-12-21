@@ -1,0 +1,307 @@
+# The Cyrillic letters of Haunted Bevel: how each one is made.
+#
+# The sections are read in this order, and the new glyphs enter the font in
+# the order of the lines. Keys are the letters themselves ("U+0483" for the
+# combining marks, which are hard to see).
+#
+# One line per letter, with these fields:
+#
+#   build       a builder method (capitals.py, extended.py, supplement.py,
+#               lowercase.py), named after the letter's Unicode name
+#   small_cap   the same, for a lowercase letter drawn as a small capital:
+#               a builder, or small_cap_latin = "B" for a Latin capital
+#   base        an accented letter: the letter made above it (in this file)…
+#   latin       …or a Latin letter
+#   accent      the accent put over it (parts.py: LATIN_ACCENTS, dgrave,
+#               titlo; "_l" for the lowercase ones)
+#   left, right the sidebearings: a named one, or lsb:X / rsb:X (those of the
+#               Latin letter X), times any factors: "stem*0.55",
+#               "lsb:Y*lower". Accented letters take the base letter's.
+#
+# Named sidebearings, from Latin letters with the same kind of side:
+#   stem (H)  round (O)  bowl (B, right)  diagonal (K, right)  bar (E, right)
+#   open (C, right)  leg (R, right)  top (T)
+# lower = the lowercase factor (n's sidebearing ÷ H's).
+
+[same_as_latin]
+# letters Cyrillic shares with Latin: they use the Latin glyph
+"А" = "A"
+"В" = "B"
+"Е" = "E"
+"К" = "K"
+"М" = "M"
+"Н" = "H"
+"О" = "O"
+"Р" = "P"
+"С" = "C"
+"Т" = "T"
+"Х" = "X"
+"Ѕ" = "S"
+"І" = "I"
+"Ј" = "J"
+"Ѐ" = "È"
+"Ё" = "Ë"
+"Ї" = "Ï"
+"а" = "a"
+"е" = "e"
+"о" = "o"
+"р" = "p"
+"с" = "c"
+"у" = "y"
+"х" = "x"
+"ѕ" = "s"
+"і" = "i"
+"ј" = "j"
+"ѐ" = "è"
+"ё" = "ë"
+"ї" = "ï"
+"ћ" = "ħ"
+"Ү" = "Y"
+"һ" = "h"
+"Ӏ" = "I"
+"ӏ" = "l"
+"Ӑ" = "Ă"
+"ӑ" = "ă"
+"Ӓ" = "Ä"
+"ӓ" = "ä"
+"Ӕ" = "Æ"
+"ӕ" = "æ"
+"Ӗ" = "Ĕ"
+"ӗ" = "ĕ"
+"Ӧ" = "Ö"
+"ӧ" = "ö"
+"Ԛ" = "Q"
+"ԛ" = "q"
+"Ԝ" = "W"
+"ԝ" = "w"
+
+[capitals]
+"Б" = { build = "be", left = "stem", right = "bowl" }
+"Г" = { build = "ghe", left = "stem", right = "bar" }
+"Д" = { build = "de", left = "stem*0.55", right = "stem*0.55" }
+"Ж" = { build = "zhe", left = "diagonal", right = "diagonal" }
+"З" = { build = "ze", left = "lsb:3", right = "rsb:3" }
+"И" = { build = "i", left = "stem", right = "stem" }
+"Л" = { build = "el", left = "diagonal*1.6", right = "stem" }
+"П" = { build = "pe", left = "stem", right = "stem" }
+"У" = { build = "u", left = "lsb:Y", right = "rsb:Y" }
+"Ф" = { build = "ef", left = "round", right = "round" }
+"Ц" = { build = "tse", left = "stem", right = "stem*0.55" }
+"Ч" = { build = "che", left = "stem", right = "stem" }
+"Ш" = { build = "sha", left = "stem", right = "stem" }
+"Щ" = { build = "shcha", left = "stem", right = "stem*0.55" }
+"Ъ" = { build = "hard_sign", left = "top", right = "bowl" }
+"Ы" = { build = "yeru", left = "stem", right = "stem" }
+"Ь" = { build = "soft_sign", left = "stem", right = "bowl" }
+"Э" = { build = "e_reversed", left = "open", right = "round" }
+"Ю" = { build = "yu", left = "stem", right = "round" }
+"Я" = { build = "ya", left = "leg", right = "stem" }
+"Ђ" = { build = "dje", left = "top", right = "round*0.8" }
+"Є" = { build = "ukrainian_ie", left = "round", right = "open" }
+"Љ" = { build = "lje", left = "diagonal*1.6", right = "bowl" }
+"Њ" = { build = "nje", left = "stem", right = "bowl" }
+"Ћ" = { build = "tshe", left = "top", right = "stem" }
+"Џ" = { build = "dzhe", left = "stem", right = "stem" }
+"Ґ" = { build = "ghe_upturn", left = "stem", right = "bar" }
+"Ѓ" = { base = "Г", accent = "acute" }
+"Ѝ" = { base = "И", accent = "grave" }
+"Й" = { base = "И", accent = "breve" }
+"Ў" = { base = "У", accent = "breve" }
+"Ќ" = { latin = "K", accent = "acute", left = "lsb:K", right = "rsb:K" }
+
+[lowercase]
+"в" = { small_cap_latin = "B", left = "stem*lower", right = "bowl*lower" }
+"г" = { small_cap = "ghe", left = "stem*lower", right = "bar*lower" }
+"д" = { small_cap = "de", left = "stem*0.55*lower", right = "stem*0.55*lower" }
+"ж" = { small_cap = "zhe", left = "diagonal*lower", right = "diagonal*lower" }
+"з" = { small_cap = "ze", left = "lsb:3*lower", right = "rsb:3*lower" }
+"и" = { small_cap = "i", left = "stem*lower", right = "stem*lower" }
+"к" = { small_cap_latin = "K", left = "stem*lower", right = "diagonal*lower" }
+"м" = { small_cap_latin = "M", left = "lsb:M*lower", right = "rsb:M*lower" }
+"н" = { small_cap_latin = "H", left = "stem*lower", right = "stem*lower" }
+"п" = { small_cap = "pe", left = "stem*lower", right = "stem*lower" }
+"т" = { small_cap_latin = "T", left = "top*lower", right = "top*lower" }
+"ц" = { small_cap = "tse", left = "stem*lower", right = "stem*0.55*lower" }
+"ч" = { small_cap = "che", left = "stem*lower", right = "stem*lower" }
+"ш" = { small_cap = "sha", left = "stem*lower", right = "stem*lower" }
+"щ" = { small_cap = "shcha", left = "stem*lower", right = "stem*0.55*lower" }
+"ъ" = { small_cap = "hard_sign", left = "top*lower", right = "bowl*lower" }
+"ы" = { small_cap = "yeru", left = "stem*lower", right = "stem*lower" }
+"ь" = { small_cap = "soft_sign", left = "stem*lower", right = "bowl*lower" }
+"э" = { build = "e_reversed_l", left = "rsb:c", right = "lsb:c" }
+"ю" = { small_cap = "yu", left = "stem*lower", right = "round*lower" }
+"я" = { small_cap = "ya", left = "leg*lower", right = "stem*lower" }
+"є" = { build = "ukrainian_ie_l", left = "lsb:c", right = "rsb:c" }
+"њ" = { small_cap = "nje", left = "stem*lower", right = "bowl*lower" }
+"џ" = { small_cap = "dzhe", left = "stem*lower", right = "stem*lower" }
+"ґ" = { small_cap = "ghe_upturn", left = "stem*lower", right = "bar*lower" }
+"л" = { build = "el_l", left = "diagonal*1.6*lower", right = "stem*lower" }
+"љ" = { build = "lje_l", left = "diagonal*1.6*lower", right = "bowl*lower" }
+"ѓ" = { base = "г", accent = "acute_l" }
+"ќ" = { base = "к", accent = "acute_l" }
+"ѝ" = { base = "и", accent = "grave_l" }
+"й" = { base = "и", accent = "breve_l" }
+"ў" = { latin = "y", accent = "breve_l", left = "lsb:y", right = "rsb:y" }
+"б" = { build = "be_l", left = "lsb:o", right = "rsb:o" }
+"ф" = { build = "ef_l", left = "lsb:o", right = "rsb:o" }
+"ђ" = { build = "dje_l", left = "lsb:ħ", right = "rsb:o" }
+
+[extended]
+# Each capital also makes its lowercase (the next code point) as a small
+# capital, with the sidebearings × lower and the accent's "_l" form, unless
+# [extended_lowercase] or [same_as_latin] has that letter.
+"Ѡ" = { build = "omega", left = "stem", right = "stem" }
+"Ѣ" = { build = "yat", left = "top", right = "bowl" }
+"Ѥ" = { build = "iotified_e", left = "stem", right = "open" }
+"Ѧ" = { build = "little_yus", left = "lsb:A", right = "rsb:A" }
+"Ѩ" = { build = "iotified_little_yus", left = "stem", right = "rsb:A" }
+"Ѫ" = { build = "big_yus", left = "diagonal", right = "diagonal" }
+"Ѭ" = { build = "iotified_big_yus", left = "stem", right = "diagonal" }
+"Ѯ" = { build = "ze_with_descender", left = "lsb:3", right = "rsb:3", accent = "caron" }
+"Ѱ" = { build = "psi", left = "stem*0.6", right = "stem*0.6" }
+"Ѳ" = { build = "fita", left = "round", right = "round" }
+"Ѵ" = { build = "izhitsa", left = "lsb:V", right = "bar" }
+"Ѷ" = { build = "izhitsa", left = "lsb:V", right = "bar", accent = "dgrave" }
+"Ѹ" = { build = "uk", left = "round", right = "rsb:y" }
+"Ѻ" = { build = "round_omega", left = "round", right = "round" }
+"Ѽ" = { build = "omega", left = "stem", right = "stem", accent = "titlo" }
+"Ѿ" = { build = "ot", left = "stem", right = "stem" }
+"Ҁ" = { build = "koppa", left = "round", right = "open" }
+"Ҋ" = { build = "i_with_tail", left = "stem", right = "stem*0.55", accent = "breve" }
+"Ҍ" = { build = "semisoft_sign", left = "top", right = "bowl" }
+"Ҏ" = { build = "er_with_tick", left = "stem", right = "leg" }
+"Ғ" = { build = "ghe_with_stroke", left = "top", right = "bar" }
+"Ҕ" = { build = "ghe_with_middle_hook", left = "stem", right = "round*0.8" }
+"Җ" = { build = "zhe_with_descender", left = "diagonal", right = "diagonal" }
+"Ҙ" = { build = "ze_with_descender", left = "lsb:3", right = "rsb:3" }
+"Қ" = { build = "ka_with_descender", left = "stem", right = "diagonal" }
+"Ҝ" = { build = "ka_with_vertical_stroke", left = "stem", right = "diagonal" }
+"Ҟ" = { build = "ka_with_stroke", left = "top", right = "diagonal" }
+"Ҡ" = { build = "bashkir_ka", left = "top", right = "diagonal" }
+"Ң" = { build = "en_with_descender", left = "stem", right = "stem*0.55" }
+"Ҥ" = { build = "en_ghe", left = "stem", right = "bar" }
+"Ҧ" = { build = "pe_with_middle_hook", left = "stem", right = "round*0.8" }
+"Ҩ" = { build = "abkhasian_ha", left = "stem", right = "round" }
+"Ҫ" = { build = "es_with_descender", left = "round", right = "open" }
+"Ҭ" = { build = "te_with_descender", left = "top", right = "top" }
+"Ұ" = { build = "straight_u_with_stroke", left = "lsb:Y", right = "rsb:Y" }
+"Ҳ" = { build = "ha_with_descender", left = "lsb:X", right = "rsb:X" }
+"Ҵ" = { build = "te_tse", left = "top", right = "stem*0.55" }
+"Ҷ" = { build = "che_with_descender", left = "stem", right = "stem*0.55" }
+"Ҹ" = { build = "che_with_vertical_stroke", left = "stem", right = "stem" }
+"Һ" = { build = "shha", left = "stem", right = "stem" }
+"Ҽ" = { build = "abkhasian_che", left = "top", right = "open" }
+"Ҿ" = { build = "abkhasian_che_with_descender", left = "top", right = "open" }
+"Ӂ" = { build = "zhe", left = "diagonal", right = "diagonal", accent = "breve" }
+"Ӄ" = { build = "ka_with_hook", left = "stem", right = "round*0.8" }
+"Ӆ" = { build = "el_with_tail", left = "diagonal*1.6", right = "stem*0.55" }
+"Ӈ" = { build = "en_with_hook", left = "stem", right = "stem" }
+"Ӊ" = { build = "en_with_tail", left = "stem", right = "stem*0.55" }
+"Ӌ" = { build = "khakassian_che", left = "stem", right = "stem" }
+"Ӎ" = { build = "em_with_tail", left = "lsb:M", right = "stem*0.55" }
+"Ә" = { build = "schwa", left = "open", right = "round" }
+"Ӛ" = { build = "schwa", left = "open", right = "round", accent = "dier" }
+"Ӝ" = { build = "zhe", left = "diagonal", right = "diagonal", accent = "dier" }
+"Ӟ" = { build = "ze", left = "lsb:3", right = "rsb:3", accent = "dier" }
+"Ӡ" = { build = "abkhasian_dze", left = "lsb:3", right = "rsb:3" }
+"Ӣ" = { build = "i", left = "stem", right = "stem", accent = "macron" }
+"Ӥ" = { build = "i", left = "stem", right = "stem", accent = "dier" }
+"Ө" = { build = "barred_o", left = "round", right = "round" }
+"Ӫ" = { build = "barred_o", left = "round", right = "round", accent = "dier" }
+"Ӭ" = { build = "e_reversed", left = "open", right = "round", accent = "dier" }
+"Ӯ" = { build = "u", left = "lsb:Y", right = "rsb:Y", accent = "macron" }
+"Ӱ" = { build = "u", left = "lsb:Y", right = "rsb:Y", accent = "dier" }
+"Ӳ" = { build = "u", left = "lsb:Y", right = "rsb:Y", accent = "dacute" }
+"Ӵ" = { build = "che", left = "stem", right = "stem", accent = "dier" }
+"Ӷ" = { build = "ghe_with_descender", left = "stem", right = "bar" }
+"Ӹ" = { build = "yeru", left = "stem", right = "stem", accent = "dier" }
+"Ӻ" = { build = "ghe_with_stroke_and_hook", left = "top", right = "bar" }
+"Ӽ" = { build = "ha_with_hook", left = "lsb:X", right = "rsb:X" }
+"Ӿ" = { build = "ha_with_stroke", left = "lsb:X", right = "rsb:X" }
+
+[extended_lowercase]
+# lowercase letters with a form of their own, drawn from the Latin lowercase
+"ѥ" = { build = "iotified_e_l", left = "stem*lower", right = "rsb:c" }
+"ѣ" = { build = "yat_l", left = "top*lower", right = "bowl*lower" }
+"ҍ" = { build = "semisoft_sign_l", left = "top*lower", right = "bowl*lower" }
+"ѧ" = { build = "little_yus_l", left = "lsb:A*lower", right = "rsb:A*lower" }
+"ѩ" = { build = "iotified_little_yus_l", left = "stem*lower", right = "rsb:A*lower" }
+"ҕ" = { build = "ghe_with_middle_hook_l", left = "stem*lower", right = "round*0.8*lower" }
+"ҧ" = { build = "pe_with_middle_hook_l", left = "stem*lower", right = "round*0.8*lower" }
+"ѱ" = { build = "psi_l", left = "lsb:u", right = "rsb:u" }
+"ѳ" = { build = "fita_l", left = "lsb:o", right = "rsb:o" }
+"ѵ" = { build = "izhitsa_l", left = "lsb:v", right = "bar*lower" }
+"ѷ" = { build = "izhitsa_l", left = "lsb:v", right = "bar*lower", accent = "dgrave_l" }
+"ѹ" = { build = "uk_l", left = "lsb:o", right = "rsb:y" }
+"ѻ" = { build = "round_omega_l", left = "lsb:o", right = "rsb:o" }
+"ҁ" = { build = "koppa_l", left = "lsb:o", right = "rsb:c" }
+"ҏ" = { build = "er_with_tick_l", left = "lsb:p", right = "leg*lower" }
+"ҩ" = { build = "abkhasian_ha_l", left = "stem*lower", right = "rsb:o" }
+"ҝ" = { build = "ka_with_vertical_stroke_l", left = "stem*lower", right = "diagonal*lower" }
+"ҫ" = { build = "es_with_descender_l", left = "lsb:o", right = "rsb:c" }
+"ү" = { build = "straight_u_l", left = "lsb:Y*lower", right = "rsb:Y*lower" }
+"ұ" = { build = "straight_u_with_stroke_l", left = "lsb:Y*lower", right = "rsb:Y*lower" }
+"ҳ" = { build = "ha_with_descender_l", left = "lsb:x", right = "rsb:x" }
+"ҽ" = { build = "abkhasian_che_l", left = "top*lower", right = "rsb:e" }
+"ҿ" = { build = "abkhasian_che_with_descender_l", left = "top*lower", right = "rsb:e" }
+"ә" = { build = "schwa_l", left = "rsb:e", right = "lsb:e" }
+"ӛ" = { build = "schwa_l", left = "rsb:e", right = "lsb:e", accent = "dier_l" }
+"ӭ" = { build = "e_reversed_l", left = "rsb:c", right = "lsb:c", accent = "dier_l" }
+"ӡ" = { build = "abkhasian_dze_l", left = "lsb:3*lower", right = "rsb:3*lower" }
+"ө" = { build = "barred_o_l", left = "lsb:o", right = "rsb:o" }
+"ӫ" = { build = "barred_o_l", left = "lsb:o", right = "rsb:o", accent = "dier_l" }
+"ӯ" = { build = "u_l", left = "lsb:y", right = "rsb:y", accent = "macron_l" }
+"ӱ" = { build = "u_l", left = "lsb:y", right = "rsb:y", accent = "dier_l" }
+"ӳ" = { build = "u_l", left = "lsb:y", right = "rsb:y", accent = "dacute_l" }
+"ӽ" = { build = "ha_with_hook_l", left = "lsb:x", right = "rsb:x" }
+"ӿ" = { build = "ha_with_stroke_l", left = "lsb:x", right = "rsb:x" }
+"ӆ" = { build = "el_with_tail_l", left = "diagonal*1.6*lower", right = "stem*0.55*lower" }
+"ӊ" = { build = "en_with_tail_l", left = "stem*lower", right = "stem*0.55*lower" }
+
+[signs]
+"҂" = { build = "thousands_sign", left = "stem*0.6", right = "stem*0.6" }
+
+[marks]
+# combining marks of Church Slavonic: no width, drawn over the letter before
+"U+0483" = { build = "titlo" }
+"U+0484" = { build = "palatalization" }
+"U+0485" = { build = "dasia_pneumata" }
+"U+0486" = { build = "psili_pneumata" }
+"U+0487" = { build = "pokrytie" }
+"U+0488" = { build = "hundred_thousands_sign" }
+"U+0489" = { build = "millions_sign" }
+
+[supplement]
+# Each capital is followed by its lowercase: the small capital (as in
+# [extended]), or the form in [supplement_lowercase].
+"Ԁ" = { build = "komi_de", left = "bowl", right = "stem" }
+"Ԃ" = { build = "komi_dje", left = "bowl", right = "bar" }
+"Ԅ" = { build = "komi_zje", left = "lsb:3", right = "bar" }
+"Ԇ" = { build = "komi_dzje", left = "lsb:3", right = "rsb:3" }
+"Ԉ" = { build = "komi_lje", left = "diagonal*1.6", right = "bar" }
+"Ԋ" = { build = "komi_nje", left = "stem", right = "bar" }
+"Ԍ" = { build = "komi_sje", left = "round", right = "stem" }
+"Ԏ" = { build = "komi_tje", left = "top", right = "bar" }
+"Ԑ" = { build = "reversed_ze", left = "rsb:3", right = "lsb:3" }
+"Ԓ" = { build = "el_with_hook", left = "diagonal*1.6", right = "stem" }
+"Ԕ" = { build = "lha", left = "diagonal*1.6", right = "rsb:X" }
+"Ԗ" = { build = "rha", left = "stem", right = "diagonal" }
+"Ԙ" = { build = "yae", left = "leg", right = "bar" }
+"Ԟ" = { build = "aleut_ka", left = "stem", right = "diagonal" }
+"Ԡ" = { build = "el_with_middle_hook", left = "diagonal*1.6", right = "round*0.8" }
+"Ԣ" = { build = "en_with_middle_hook", left = "stem", right = "round*0.8" }
+"Ԥ" = { build = "pe_with_descender", left = "stem", right = "stem*0.55" }
+"Ԧ" = { build = "shha_with_descender", left = "stem", right = "stem*0.55" }
+"Ԩ" = { build = "en_with_left_hook", left = "stem", right = "stem" }
+"Ԫ" = { build = "dzzhe", left = "diagonal", right = "diagonal" }
+"Ԭ" = { build = "dche", left = "stem", right = "stem*0.55" }
+"Ԯ" = { build = "el_with_descender", left = "diagonal*1.6", right = "stem*0.55" }
+
+[supplement_lowercase]
+"ԟ" = { build = "aleut_ka_l", left = "stem*lower", right = "diagonal*lower" }
+"ԡ" = { build = "el_with_middle_hook_l", left = "diagonal*1.6*lower", right = "round*0.8*lower" }
+"ԣ" = { build = "en_with_middle_hook_l", left = "stem*lower", right = "round*0.8*lower" }
+"ԫ" = { build = "dzzhe_l", left = "diagonal*lower", right = "diagonal*lower" }
+"ԁ" = { build = "komi_de_l", left = "lsb:d", right = "rsb:d" }
+"ԃ" = { build = "komi_dje_l", left = "lsb:d", right = "bar*lower" }
+"ԧ" = { build = "shha_with_descender_l", left = "lsb:h", right = "stem*0.55*lower" }

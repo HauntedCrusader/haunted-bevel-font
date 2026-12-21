@@ -1,0 +1,9 @@
+# Keeps the actions in .github/workflows/ up to date (one pull request a
+# month at most). The Python libraries are pinned on purpose: updating them
+# means rebuilding the fonts, so that is done by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

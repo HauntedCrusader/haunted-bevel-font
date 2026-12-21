@@ -1,0 +1,99 @@
+FONTLOG for Haunted Bevel
+===========================
+
+This file provides detailed information on the Haunted Bevel font
+software. This information should be distributed along with the Haunted
+Bevel fonts and any derivative works.
+
+
+Basic Font Information
+----------------------
+
+Haunted Bevel is a sci-fi typeface with chamfered corners, made for the
+interfaces of Haunted Forge and its design system (HDS). It comes in two
+families, each in four weights (Regular 400, Medium 500, SemiBold 600,
+Bold 700), and every weight upright and italic:
+
+- Haunted Bevel: proportional, for interfaces, headings and text.
+- Haunted Bevel Mono: every glyph has the same width, for code, tables
+  and numbers that need to line up.
+
+Haunted Bevel is a Modified Version of Rajdhani, designed by Satya
+Rajpurohit and Jyotish Sonowal at Indian Type Foundry (2014) and released
+under the SIL Open Font License 1.1. Rajdhani does not declare a Reserved
+Font Name; the modified fonts still have a name of their own.
+
+Character set (both families, 855 characters plus spaces and combining
+marks): Basic Latin, Latin-1 Supplement, Latin Extended-A, the complete
+monotonic Greek alphabet, Cyrillic and Cyrillic Supplement (U+0400–052F),
+general punctuation, superiors and inferiors, fractions, arrows, math,
+logic and set symbols, and currency signs. The Mono also has the
+box-drawing characters and block elements (U+2500–259F, 160 characters). It covers the languages of Western and Central
+Europe written in the Latin alphabet, modern Greek, and most languages
+written in Cyrillic (Russian, Ukrainian, Belarusian, Bulgarian,
+Serbian, Macedonian, Kazakh, Kyrgyz, Tatar, Bashkir, Chuvash, Mongolian,
+Tajik, Uzbek, Abkhaz, Chukchi, Komi (Molodtsov), Kurdish Cyrillic and
+others), plus the historic letters of Church Slavonic that are in the
+Cyrillic block.
+
+The fonts are built by scripts/build.py from the Rajdhani files in
+sources/Rajdhani/. Nothing is edited by hand, so every change below is
+reproducible.
+
+
+ChangeLog
+---------
+
+v1.0.0
+
+Base and Design
+- Derived from Rajdhani Version 1.201 (Regular, Medium, SemiBold and Bold).
+- Removed Devanagari glyphs and their associated OpenType rules.
+- Applied a consistent 45° chamfered design across the typeface: rounded corners replaced with straight cuts, gentle curves simplified into angular segments, and sharp corners retained where chamfering was unsuitable.
+- Redesigned accents, diacritics and punctuation to follow the angular design language, including square dots, chevron circumflexes, angular tildes, octagonal rings, chamfered quotation marks and guillemets.
+- Kept every counter and opening open in the heavy weights and in the Mono: letters and figures have the same counters in every weight (superior figures, Cyrillic э є ѧ ҝ ԫ and others drawn at their own size instead of scaled down), and the apostrophe of ď ľ ť Ľ stays within the letter's width. Outlines are free of the steps and stubs of 1–2 units left by the drawing operations, and cedillas and ogoneks join their stems at 45°.
+
+Character Expansion
+- Added missing Latin characters, ligatures, fractions, superior and inferior figures, arrows, mathematical symbols and currency signs.
+- Added a complete monotonic Greek alphabet, including accented characters and punctuation.
+- Added full Cyrillic support (U+0400–U+04FF), including modern, historic and language-specific characters.
+- Added the Cyrillic Supplement (U+0500–U+052F), covering additional characters and ligatures used by Komi, Abkhaz, Chukchi, Khanty, Kurdish and other languages.
+- Added Church Slavonic combining signs and historical numerical symbols.
+- Added the combining accents (U+0300–U+030C and U+0326–U+0328) with mark positioning (GPOS), so accents typed as separate characters sit on any letter as they do on the precomposed ones; i and j drop their dot under them.
+- Updated the GDEF table to correctly identify combining signs as marks.
+
+Font Families and Styles
+- Introduced a new Monospaced (Mono) family, with adjusted glyph widths, centered narrow characters and optimized proportions for wide characters.
+- Added chamfered serifs to selected Mono glyphs and a barred zero.
+- Implemented Italic styles for every weight in both families, using a consistent 10° slant across Latin, Greek and Cyrillic.
+- Added STAT tables with weight and italic axes to all font files.
+
+Symbols and Technical Characters
+- Expanded mathematical notation, arrows, currency symbols and fractions.
+- Standardized the width of mathematical symbols.
+- Added complete Box Drawing and Block Elements coverage (U+2500–U+259F) to the Mono family, with consistent line weights and seamless connections across cells.
+- Kept box-drawing characters upright in italic styles.
+- Left the Soft Hyphen handling to the system.
+
+Technical and Metadata
+- Introduced new font hinting using ttfautohint.
+- Updated font naming, metadata and version information.
+- Removed Rajdhani's trademark notice, as it does not apply to the modified typeface.
+
+
+Acknowledgements
+----------------
+
+If you make modifications be sure to add your name (N), email (E),
+web-address (W) and description (D). This list is in alphabetical order.
+
+N: Haunted Crusader
+E: thehauntedcrusader@gmail.com
+W: https://github.com/HauntedCrusader/haunted-bevel-font
+D: Haunted Bevel and Haunted Bevel Mono (chamfered design, Greek,
+   Cyrillic, extended Latin, Mono family, build scripts)
+
+N: Indian Type Foundry (Satya Rajpurohit, Jyotish Sonowal)
+E: info@indiantypefoundry.com
+W: https://www.indiantypefoundry.com
+D: Rajdhani, the original design
